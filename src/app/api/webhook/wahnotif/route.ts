@@ -858,6 +858,7 @@ Sampean rencana nonton di kota mana nih lur? Sebutkan nama kotamu ya, langsung M
     const isBogoInquiry =
       action.includes('bogo') ||
       queryText.includes('bogo') ||
+      queryText.includes('bogof') ||
       queryText.includes('buy 1 get 1') ||
       queryText.includes('beli 1 gratis 1') ||
       queryText.includes('tiket gratis') ||
@@ -949,10 +950,11 @@ ${closingActionText}`;
       } else if (isSpecialScreeningOrPresale || isBogoInquiry) {
         ticketReply = `Halo bolo asik! Piye kabare? Pas banget lur! 😄
 
-🎬 *JADWAL RESMI PRESALE & PROMO BUY 1 GET 1 "PIYE TO KIH? THE MOVIE":* 🎬
+🎬 *JADWAL RESMI PRESALE & PROMO BUY 1 GET 1 (BOGOF) "PIYE TO KIH? THE MOVIE":* 🎬
 • **Presale Tiket Dibuka:** ${presaleDates}
-• **Promo Buy 1 Get 1 (Nonton Berdua Bayar 1 Tiket):** ${bogoDates}
 • **Tayang Serentak Nasional di Bioskop:** Mulai **19 NOVEMBER 2026**
+
+${liveConfig.bogofScheduleText}
 
 🎟️ *LINK LANGSUNG PEMBELIAN TIKET RESMI (TINGGAL KLIK):*
 ${activeLinksText}${cityOverrideNote}${cityNote}${tixidScheduleNote}
@@ -983,6 +985,7 @@ ${closingActionText}`;
         estimatedPriceRange: isPriceInquiry ? 'Rp 30.000 – Rp 50.000' : undefined,
         presaleDates,
         bogoPromoDates: bogoDates,
+        bogofSchedule: liveConfig.bogofSchedules,
         showTixidButton: liveConfig.showTixid,
         showMtixButton: liveConfig.showMtix,
         isReminderFormActive: liveConfig.isReminderFormActive,

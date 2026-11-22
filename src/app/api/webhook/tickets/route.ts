@@ -81,6 +81,7 @@ export async function POST(req: NextRequest) {
 
     const isBogoInquiry =
       queryText.includes('bogo') ||
+      queryText.includes('bogof') ||
       queryText.includes('buy 1 get 1') ||
       queryText.includes('beli 1 gratis 1') ||
       queryText.includes('gratis') ||
@@ -166,10 +167,11 @@ ${closingActionText}`;
     } else if (isSpecialScreeningOrPresale || isBogoInquiry) {
       replyMessage = `Halo bolo asik! Piye kabare? Pas banget lur! 😄
 
-🎬 *JADWAL RESMI PRESALE & PROMO BUY 1 GET 1 "PIYE TO KIH? THE MOVIE":* 🎬
+🎬 *JADWAL RESMI PRESALE & PROMO BUY 1 GET 1 (BOGOF) "PIYE TO KIH? THE MOVIE":* 🎬
 • **Presale Tiket Dibuka:** ${presaleDates}
-• **Promo Buy 1 Get 1 (Nonton Berdua Bayar 1 Tiket):** ${bogoDates}
 • **Tayang Serentak Nasional di Bioskop:** Mulai **19 NOVEMBER 2026**
+
+${liveConfig.bogofScheduleText}
 
 🎟️ *LINK LANGSUNG PEMBELIAN TIKET RESMI (TINGGAL KLIK):*
 ${activeLinksText}${cityLinkNote}${cinemaCityNote}${tixidScheduleNote}
@@ -200,6 +202,7 @@ ${closingActionText}`;
       ticketLinks: activeTicketLinks,
       presaleDates,
       bogoPromoDates: bogoDates,
+      bogofSchedule: liveConfig.bogofSchedules,
       showTixidButton: liveConfig.showTixid,
       showMtixButton: liveConfig.showMtix,
       isReminderFormActive: liveConfig.isReminderFormActive,

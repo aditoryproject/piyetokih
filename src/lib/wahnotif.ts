@@ -147,6 +147,73 @@ export interface WahnotifPersonaLinks {
   isBogoReminderFormActive?: boolean;
 }
 
+export interface BogofChainSchedule {
+  chain: string;
+  periodLabel: string;
+  startDay: number;
+  endDay: number;
+}
+
+export const BOGOF_CHAIN_SCHEDULES: BogofChainSchedule[] = [
+  { chain: 'M-TIX (Cinema XXI)', periodLabel: '15 – 18 November 2026', startDay: 15, endDay: 18 },
+  { chain: 'CGV', periodLabel: '12 – 19 November 2026', startDay: 12, endDay: 19 },
+  { chain: 'Cinépolis', periodLabel: '12 – 22 November 2026', startDay: 12, endDay: 22 },
+  { chain: 'Platinum', periodLabel: '12 – 18 November 2026', startDay: 12, endDay: 18 },
+  { chain: 'Dakota', periodLabel: '12 – 19 November 2026', startDay: 12, endDay: 19 },
+  { chain: 'Gajahmada', periodLabel: '12 – 19 November 2026', startDay: 12, endDay: 19 },
+  { chain: "Sam's Studios", periodLabel: '16 – 19 November 2026', startDay: 16, endDay: 19 },
+];
+
+export function buildBogofChainScheduleInfo() {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Jakarta',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(new Date());
+  const year = Number(parts.find(p => p.type === 'year')?.value || '2026');
+  const month = Number(parts.find(p => p.type === 'month')?.value || '11');
+  const day = Number(parts.find(p => p.type === 'day')?.value || '22');
+
+  const getStatus = (s: BogofChainSchedule): 'active' | 'ended' | 'upcoming' => {
+    if (year > 2026 || (year === 2026 && month > 11)) return 'ended';
+    if (year < 2026 || (year === 2026 && month < 11)) return 'upcoming';
+    if (day > s.endDay) return 'ended';
+    if (day >= s.startDay && day <= s.endDay) return 'active';
+    return 'upcoming';
+  };
+
+  const schedulesWithStatus = BOGOF_CHAIN_SCHEDULES.map(s => ({
+    ...s,
+    status: getStatus(s),
+  }));
+
+  const activeChainsToday = schedulesWithStatus
+    .filter(s => s.status === 'active')
+    .map(s => s.chain);
+
+  const lines = schedulesWithStatus.map(s => {
+    const badge =
+      s.status === 'active'
+        ? '✅ Masih berlaku'
+        : s.status === 'ended'
+          ? '⏹️ Periode promo selesai'
+          : '⏳ Segera dibuka';
+    return `• *${s.chain}:* ${s.periodLabel} (${badge})`;
+  });
+
+  const summaryText =
+    `🎟️ *JADWAL RESMI PROMO BUY 1 GET 1 (BOGOF) PER JARINGAN BIOSKOP:*\n` +
+    lines.join('\n') +
+    `\n*(Catatan: Tidak semua bioskop/jaringan menyediakan promo Buy 1 Get 1. Promo hanya berlaku sesuai jaringan & tanggal di atas selama kuota tersedia. Di luar periode/jaringan tersebut, tiket berlaku harga reguler.)*`;
+
+  return {
+    schedules: schedulesWithStatus,
+    activeChainsToday,
+    summaryText,
+  };
+}
+
 export function buildLiveWebsiteBotConfig(settings: any, siteOrigin?: string) {
   const showMtix = settings?.showMtixButton !== false;
   const showTixid = Boolean(settings?.showTixidButton);
@@ -204,10 +271,16 @@ export function buildLiveWebsiteBotConfig(settings: any, siteOrigin?: string) {
     ? `📲 Biar gak kehabisan kuota, sampean juga bisa daftar *Pengingat Prioritas WA* — cukup balas sebutkan *Nama Lengkap & Kota* sampean ya lur! 🍿✨`
     : `🔥 Tiket & promonya sudah bisa langsung diamankan lur! Langsung klik link resmi di atas sekarang juga sebelum kuota kursinya habis ya lur! 🍿✨`;
 
+  const bogofInfo = buildBogofChainScheduleInfo();
+  const activeBogofNote =
+    bogofInfo.activeChainsToday.length > 0
+      ? `Hari ini promo BOGOF yang MASIH AKTIF hanya: ${bogofInfo.activeChainsToday.join(', ')}. Jaringan lain periode BOGOF-nya sudah berakhir.`
+      : `Semua periode pembelian promo BOGOF (12–22 Nov) sudah berakhir; pembelian tiket sekarang menggunakan harga reguler.`;
+
   const aiMandatoryInstruction = [
     `⚠️ INSTRUKSI MUTLAK SINKRONISASI REAL-TIME WEBSITE (WAJIB DIIKUTI 100%, ABAIKAN TANGGAL/LINK LAMA DI SYSTEM PROMPT):`,
-    `1. STATUS PRESALE & PROMO BUY 1 GET 1 (BOGO): SUDAH RESMI DIBUKA & SUDAH BISA DIBELI SEKARANG! (Presale: ${presaleDates} | Periode penayangan BOGO: ${bogoDates}).`,
-    `2. ⛔ LARANGAN KERAS: DILARANG mengatakan "promo belum aktif", "belum bisa dibeli sekarang", atau "tunggu besok tanggal 19"! Tiket Presale & Promo Buy 1 Get 1 SUDAH BISA DIBELI HARI INI melalui link resmi di bawah!`,
+    `1. JADWAL PROMO BUY 1 GET 1 (BOGOF) HANYA BERLAKU DI JARINGAN & TANGGAL BERIKUT (TIDAK SEMUA BIOSKOP PROMO BOGO): M-TIX (15–18 Nov), CGV (12–19 Nov), Cinépolis (12–22 Nov), Platinum (12–18 Nov), Dakota (12–19 Nov), Gajahmada (12–19 Nov), Sam's Studios (16–19 Nov). ${activeBogofNote}`,
+    `2. ⛔ LARANGAN KERAS: DILARANG mengklaim semua bioskop memberikan promo Buy 1 Get 1! Jika ada penonton bertanya atau komplain kenapa bioskop tertentu tidak ada promo BOGO, jelaskan dengan ramah daftar periode promo BOGOF resmi per jaringan di atas (dan jelaskan bahwa di luar jaringan/tanggal tersebut tiket berlaku harga reguler).`,
     `3. Tanggal Tayang Serentak Nasional di Bioskop: Mulai 19 NOVEMBER 2026.`,
     `4. HANYA berikan tautan pembelian tiket yang sedang AKTIF (ON) di website berikut ini:\n${activeLinksText}`,
     disabledNotes.length > 0 ? `5. LARANGAN LINK NON-AKTIF: ${disabledNotes.join(' ')}` : '',
@@ -221,6 +294,9 @@ export function buildLiveWebsiteBotConfig(settings: any, siteOrigin?: string) {
     isRoadshowActive,
     presaleDates,
     bogoDates,
+    bogofScheduleText: bogofInfo.summaryText,
+    bogofActiveChainsToday: bogofInfo.activeChainsToday,
+    bogofSchedules: bogofInfo.schedules,
     xxiUrl,
     tixidUrl,
     cgvUrl,
@@ -476,7 +552,14 @@ ${dynamicWebhookTicketRule}
    - Setiap kali penonton bertanya soal tiket, presale, promo, kota, jadwal, atau lokasi nonton, WAJIB panggil tool/webhook dan ikuti 100% data terbaru dari webhook:
      1) **TAYANG SERENTAK DI SELURUH BIOSKOP: Mulai 19 NOVEMBER 2026**
      2) **PRESALE TIKET DIBUKA: ${presaleDates}**
-     3) **PROMO BUY 1 GET 1 (BELI 1 GRATIS 1): ${promoDates}**
+     3) **PROMO BUY 1 GET 1 (BOGOF) — TIDAK SEMUA BIOSKOP PROMO, HANYA JARINGAN & TANGGAL BERIKUT:**
+        • M-TIX (Cinema XXI): 15 – 18 November 2026
+        • CGV: 12 – 19 November 2026
+        • Cinépolis: 12 – 22 November 2026
+        • Platinum: 12 – 18 November 2026
+        • Dakota: 12 – 19 November 2026
+        • Gajahmada: 12 – 19 November 2026
+        • Sam's Studios: 16 – 19 November 2026
      4) HANYA berikan link pembelian tiket yang dikembalikan oleh tool \`get_ticket_links\` / \`get_roadshow_schedule\`:\n${dynamicWebhookTicketRule}
 1. Menjawab dengan sangat ramah, hangat, santai, humoris, guyub khas Jawa-Indonesia ('Halo bolo asik!', 'Piye kabare lur?'), anti kaku ('nggak kaku teing'), dan solutif. JANGAN gunakan balasan pantun karena tidak disukai audiens.
 2. CELETUKAN & TEKNIK CLOSING (MAKSIMAL 1 KALI SAJA — DILARANG DIULANG-ULANG):
