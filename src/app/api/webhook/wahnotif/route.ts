@@ -645,8 +645,9 @@ ${flyerLookup.formattedCinemaList}
 
 📅 *JADWAL PENTING TIKET & PROMO:*
 • **Presale Tiket Dibuka:** ${presaleDates}
-• **Promo Buy 1 Get 1 (Nonton Berdua Bayar 1 Tiket):** ${bogoDates}
 • **Tayang Serentak di Bioskop:** Mulai 19 November 2026
+
+${liveConfig.bogofScheduleText}
 
 🎟️ *LINK RESMI PEMBELIAN TIKET (TINGGAL KLIK LUR):*
 ${combinedLinksText}
@@ -708,8 +709,15 @@ ${closingActionText}`;
       }, { status: 200, headers: corsHeaders });
     }
 
-    // CASE 1A: GENERAL CITY LIST INQUIRY (LIVE WEBSITE LIST)
-    if (!hasSpecificCity && (isGeneralCityListQuery || isRoadshowAction || action === 'get_roadshow_schedule')) {
+    // CASE 1A: GENERAL CITY LIST INQUIRY (LIVE WEBSITE LIST — SKIP IF USER ASKS ABOUT BOGO/BOGOF PROMO)
+    const isExplicitBogoPromoQuestion =
+      queryText.includes('bogo') ||
+      queryText.includes('bogof') ||
+      queryText.includes('buy 1 get 1') ||
+      queryText.includes('beli 1 gratis 1') ||
+      queryText.includes('promo');
+
+    if (!hasSpecificCity && !isExplicitBogoPromoQuestion && (isGeneralCityListQuery || isRoadshowAction || action === 'get_roadshow_schedule')) {
       const reply = `Halo bolo asik! Piye kabare? Pas banget lur! 😄
 
 🎬 *DAFTAR LENGKAP KOTA & BIOSKOP PENAYANGAN FILM "PIYE TO KIH? THE MOVIE":*
@@ -720,8 +728,9 @@ ${flyerLookup.formattedCinemaList}
 
 📅 *CATAT TANGGAL PENTINGNYA LUR:*
 • **Presale Tiket Dibuka:** ${presaleDates}
-• **Promo Buy 1 Get 1 (Beli 1 Gratis 1):** ${bogoDates}
 • **Tayang Serentak di Bioskop:** Mulai 19 November 2026
+
+${liveConfig.bogofScheduleText}
 
 🎟️ *LINK LANGSUNG BELI TIKET BIOSKOP (TINGGAL KLIK):*
 ${activeLinksText}
