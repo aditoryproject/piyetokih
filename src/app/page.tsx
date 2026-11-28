@@ -122,7 +122,7 @@ export default async function HomePage() {
               href="#presale"
               className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider shadow-lg shadow-amber-500/20 transition-all duration-200 active:scale-95"
             >
-              <span>PRESALE &amp; BELI 1 GRATIS 1</span>
+              <span>BELI TIKET BIOSKOP</span>
             </a>
             {isRoadshowActive ? (
               <a
@@ -185,7 +185,7 @@ export default async function HomePage() {
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider shadow-lg shadow-amber-500/20 transition active:scale-95"
             >
               <Ticket className="w-4 h-4" />
-              <span>{db.settings.isBogoReminderFormActive ? 'Pasang Pengingat Presale & Buy 1 Get 1' : 'Beli Tiket Presale & Buy 1 Get 1 Sekarang'}</span>
+              <span>{db.settings.isBogoReminderFormActive ? 'Pasang Pengingat Jadwal Tayang' : 'Beli Tiket Bioskop Sekarang'}</span>
             </a>
           </div>
         </div>

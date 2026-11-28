@@ -141,9 +141,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const tixidScheduleNote = !showTixid
-      ? `\n*(Catatan: Khusus pembelian promo di aplikasi TIX ID baru dibuka pada ${bogoDates}, sedangkan sekarang sampean sudah bisa langsung beli tiket lewat link resmi di atas lur!)*`
-      : '';
+    const tixidScheduleNote = '';
 
     let replyMessage = '';
 
@@ -151,15 +149,13 @@ export async function POST(req: NextRequest) {
       replyMessage = `Halo bolo asik! Piye kabare? Pas banget lur! 😄
 
 🍿 *RENTANG PERKIRAAN HARGA TIKET (HTM) FILM "PIYE TO KIH?":*
-Untuk harga tiket nonton di bioskop pada penayangan serentak mulai **19 November 2026**, rentang perkiraannya ada di kisaran **Rp 30.000 sampai Rp 50.000** per tiket lur!
-*(Besaran harga tiket ditentukan oleh pihak jaringan bioskop seperti XXI, CGV, Cinépolis, Platinum, NSC, Sam's Studio, Golden Theater menyesuaikan kota/lokasi dan hari tayang weekday atau weekend).*
+Untuk harga tiket reguler nonton di bioskop, rentang perkiraannya ada di kisaran **Rp 30.000 sampai Rp 50.000** per tiket lur!
+*(Besaran harga tiket ditentukan oleh masing-masing jaringan bioskop seperti XXI, CGV, Cinépolis, Platinum, NSC, Sam's Studios, Golden Theater menyesuaikan kota/lokasi dan hari tayang weekday atau weekend).*
 
-📅 *JADWAL RESMI SESUAI WEBSITE:*
-• **Presale Tiket Dibuka:** ${presaleDates}
-• **Promo Buy 1 Get 1 (Nonton Berdua Bayar 1 Tiket):** ${bogoDates}
-• **Tayang Serentak Nasional:** Mulai **19 NOVEMBER 2026**
+📍 *Untuk cek semua lokasi penayangan Piye To Kih?, kunjungi:*
+👉 ${FAST_TRACK_TICKET_LINKS.website}/lokasi-bioskop
 
-🎟️ *LINK RESMI CEK HARGA & BELI TIKET SEKARANG (TINGGAL KLIK):*
+🎟️ *LINK PEMBELIAN TIKET MASING-MASING BIOSKOP (TINGGAL KLIK):*
 ${activeLinksText}${cityLinkNote}${cinemaCityNote}${tixidScheduleNote}
 
 ${closingActionText}`;
@@ -167,13 +163,13 @@ ${closingActionText}`;
     } else if (isSpecialScreeningOrPresale || isBogoInquiry) {
       replyMessage = `Halo bolo asik! Piye kabare? Pas banget lur! 😄
 
-🎬 *JADWAL RESMI PRESALE & PROMO BUY 1 GET 1 (BOGOF) "PIYE TO KIH? THE MOVIE":* 🎬
-• **Presale Tiket Dibuka:** ${presaleDates}
-• **Tayang Serentak Nasional di Bioskop:** Mulai **19 NOVEMBER 2026**
+ℹ️ *INFO TIKET "PIYE TO KIH? THE MOVIE":*
+Untuk **Promo Buy 1 Get 1 (BOGO)** dan **Presale** saat ini **sudah berakhir** ya lur. Sekarang pembelian tiket berlaku **tarif reguler/biasa** di masing-masing bioskop!
 
-${liveConfig.bogofScheduleText}
+📍 *Untuk cek semua lokasi penayangan Piye To Kih?, kunjungi:*
+👉 ${FAST_TRACK_TICKET_LINKS.website}/lokasi-bioskop
 
-🎟️ *LINK LANGSUNG PEMBELIAN TIKET RESMI (TINGGAL KLIK):*
+🎟️ *LINK PEMBELIAN TIKET MASING-MASING BIOSKOP (TINGGAL KLIK):*
 ${activeLinksText}${cityLinkNote}${cinemaCityNote}${tixidScheduleNote}
 
 ${closingActionText}`;
@@ -183,12 +179,13 @@ ${closingActionText}`;
 
 ${randomJoke}
 
-🎬 *JADWAL TAYANG SERENTAK & TIKET PRESALE "PIYE TO KIH? THE MOVIE":*
-• **Presale Tiket Dibuka:** ${presaleDates}
-• **Promo Buy 1 Get 1 (Beli 1 Gratis 1):** ${bogoDates}
-• **Tayang Serentak Nasional di Bioskop:** Mulai **19 NOVEMBER 2026**
+🎬 *FILM "PIYE TO KIH? THE MOVIE" SEDANG TAYANG DI BIOSKOP!*
+Sampean bisa langsung cek jadwal tayang & beli tiket reguler melalui link masing-masing bioskop di bawah ini ya lur.
 
-🎟️ *LINK LANGSUNG PEMBELIAN TIKET RESMI (TINGGAL KLIK LUR):*
+📍 *Untuk cek semua lokasi penayangan Piye To Kih?, kunjungi:*
+👉 ${FAST_TRACK_TICKET_LINKS.website}/lokasi-bioskop
+
+🎟️ *LINK PEMBELIAN TIKET MASING-MASING BIOSKOP (TINGGAL KLIK LUR):*
 ${activeLinksText}${cityLinkNote}${cinemaCityNote}${tixidScheduleNote}
 
 ${closingActionText}`;
