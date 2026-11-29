@@ -8,7 +8,6 @@ import {
   Send,
   Ticket,
   MapPin,
-  Gift,
   Smile,
 } from 'lucide-react';
 import { CITIES_DATA } from '@/lib/cities';
@@ -136,27 +135,18 @@ export default function FloatingWhatsAppWidget({
     setIsOpen(false);
   };
 
-  // 4 Pilihan Cepat Khas Mas Kidi (Fase Tayang Serentak 19 Nov 2026, Presale & Promo BOGO)
+  // 3 Pilihan Cepat Khas Mas Kidi (Tiket Reguler, Lokasi Bioskop, & Tanya Bebas)
   const quickActions = [
     {
       id: 'beli_tiket',
       icon: Ticket,
       badge: 'Paling Diminati 🔥',
       badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
-      title: 'Info Pembelian Tiket & Presale',
-      desc: `Link resmi beli tiket & amankan kursi tayang serentak 19 Nov (Presale: ${presaleDatesText})`,
+      title: 'Info Pembelian Tiket Bioskop',
+      desc: 'Link resmi pembelian tiket masing-masing bioskop (M-TIX, TIX ID, CGV, Cinépolis)',
       prefill: currentCityName
-        ? `Halo Mas Kidi! Mau beli tiket film PIYE TO KIH? di Kota ${currentCityName}, boleh minta link pembelian tiket resmi yang aktif sekarang ya? 🎟️🍿`
-        : `Halo Mas Kidi! Mau beli tiket film PIYE TO KIH? THE MOVIE dong, boleh minta link pembelian tiket resmi yang aktif sekarang? 🎟️🍿`,
-    },
-    {
-      id: 'bogo',
-      icon: Gift,
-      badge: 'Promo BOGO 🎁',
-      badgeColor: 'bg-yellow-500/20 text-yellow-300 border-yellow-500/30',
-      title: 'Info Promo Buy 1 Get 1 (BOGO)',
-      desc: `Nonton berdua bayar 1 tiket! Cek jadwal & cara ikut promonya (${promoDatesText})`,
-      prefill: `Halo Mas Kidi! Mau info lengkap promo Buy 1 Get 1 (BOGO) tiket bioskop PIYE TO KIH? dong! Berlaku kapan dan lewat mana aja ya? 🎁🎟️`,
+        ? `Halo Mas Kidi! Mau beli tiket film PIYE TO KIH? di Kota ${currentCityName}, boleh minta link pembelian tiket resmi masing-masing bioskop yang aktif sekarang ya? 🎟️🍿`
+        : `Halo Mas Kidi! Mau beli tiket film PIYE TO KIH? THE MOVIE dong, boleh minta link pembelian tiket resmi masing-masing bioskop yang aktif sekarang? 🎟️🍿`,
     },
     {
       id: 'lokasi_bioskop',
@@ -167,11 +157,11 @@ export default function FloatingWhatsAppWidget({
         ? `Lokasi Bioskop di ${currentCityName}`
         : 'Cek Lokasi Bioskop di Kotaku',
       desc: currentCityName
-        ? `Daftar bioskop penayang & flyer resmi di ${currentCityName}`
-        : "XXI, CGV, Cinépolis, Sam's Studios, NSC, Platinum & flyer bioskop resmi",
+        ? `Daftar bioskop penayang resmi di ${currentCityName}`
+        : "XXI, CGV, Cinépolis, Sam's Studios, NSC, Platinum & bioskop mitra resmi",
       prefill: currentCityName
-        ? `Halo Mas Kidi! Film PIYE TO KIH? tayang di bioskop mana aja di ${currentCityName} ya? Boleh cek daftar bioskop & flyernya dong! 📍🎬`
-        : `Halo Mas Kidi! Film PIYE TO KIH? tayang di bioskop mana aja di kotaku ya? Boleh cek daftar bioskop & flyernya dong! 📍🎬`,
+        ? `Halo Mas Kidi! Film PIYE TO KIH? tayang di bioskop mana aja di ${currentCityName} ya? Boleh cek daftar bioskopnya dong! 📍🎬`
+        : `Halo Mas Kidi! Film PIYE TO KIH? tayang di bioskop mana aja di kotaku ya? Boleh cek daftar bioskopnya dong! 📍🎬`,
     },
     {
       id: 'general',
@@ -250,7 +240,7 @@ export default function FloatingWhatsAppWidget({
                   Halo, Dulur! Piye kabare?☺️
                 </p>
                 <p className="text-slate-300 text-[11px] leading-relaxed">
-                  Mau beli tiket bioskop, cek promo Buy 1 Get 1, atau cari lokasi bioskop di kotamu?{' '}
+                  Mau beli tiket bioskop atau cari lokasi bioskop di kotamu?{' '}
                   <strong className="text-white">Klik pilihan di bawah ya lur ben cepet Mas Kidi jawab:</strong>
                 </p>
               </div>
